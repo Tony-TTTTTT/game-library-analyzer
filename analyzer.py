@@ -16,8 +16,8 @@ print(backlog["title"])
 print("=== games are unplayed ===")
 print (sum_backlog)
 print("=== Total money sitting unplayed ===")
-print (total_backlog)
+print (f"${total_backlog}")
 
-
+print("=== Test ===")
 played = df[df["hours_played"] > 0].copy()
 print (len(played))

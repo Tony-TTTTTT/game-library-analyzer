@@ -54,7 +54,8 @@ Name: title, dtype: object
 === games are unplayed ===
 2
 === Total money sitting unplayed ===
-54.98
+$54.98
+=== Test ===
 8
 ```
 
