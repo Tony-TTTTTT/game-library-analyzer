@@ -1,12 +1,13 @@
 # Game Library Backlog Analyzer
 
-A simple beginner Python project built with `pandas` to analyze a personal game library CSV dataset, identify unplayed games in the backlog, and calculate the total money sitting unplayed.
+A beginner-friendly Python project built with `pandas` to analyze a personal game library CSV dataset, calculate overall library statistics, identify unplayed games in the backlog, and track played vs. unplayed titles.
 
 ## Features
 
 * **Data Loading:** Reads game library records (`title`, `genre`, `price`, `hours_played`, `rating`) from a CSV file using `pandas`.
-* **Backlog Filtering:** Filters games with `0` hours played to separate the unplayed backlog from played titles.
-* **Backlog Summary:** Outputs the unplayed game titles, total count of unplayed games, and total cost of unplayed games.
+* **Overall Library Stats:** Calculates the total number of games, total money spent, and total hours played across the entire library.
+* **Backlog Analysis:** Filters games with `0` hours played to list unplayed titles, count them, and calculate the total money sitting unplayed.
+* **Played Games Filtering:** Separates played games (`hours_played > 0`) into a clean DataFrame copy to prepare for value-per-hour analysis.
 
 ## Project Structure
 
@@ -22,7 +23,7 @@ game-library-analyzer/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/game-library-analyzer.git
+git clone https://github.com/Tony-TTTTTT/game-library-analyzer.git
 cd game-library-analyzer
 ```
 
@@ -40,17 +41,24 @@ python analyzer.py
 ## Example Output
 
 ```text
-=== List of unplayed game titles ===
+=== Total number of games ===
+10
+=== Total money spent across all games ===
+$274.91
+=== Total hours played across all games ===
+506
+=== list of unplayed game titles ===
 4    Transport Fever 2
 6        Hollow Knight
 Name: title, dtype: object
-=== Number of unplayed games ===
+=== games are unplayed ===
 2
 === Total money sitting unplayed ===
 54.98
+8
 ```
 
 ## Future Improvements
 
-* Calculate cost-per-hour (`price / hours_played`) for played games to find the best-value titles.
-* Group statistics by `genre` to compare total hours played and average ratings across categories.
+* Calculate cost-per-hour (`price / hours_played`) for played games to find the top 3 best-value and worst-value titles.
+* Group statistics by `genre` to compare total games, total hours played, and average ratings, and export the summary to `genre_summary.csv`.
