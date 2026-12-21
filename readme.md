@@ -1,65 +1,68 @@
-# Game Library Backlog Analyzer
+# Game Library Analyzer
 
-A beginner-friendly Python project built with `pandas` to analyze a personal game library CSV dataset, calculate overall library statistics, identify unplayed games in the backlog, and track played vs. unplayed titles.
+A beginner-friendly Python project built with `pandas` to analyze a personal game library CSV dataset through an interactive command-line menu.
 
 ## Features
 
-* **Data Loading:** Reads game library records (`title`, `genre`, `price`, `hours_played`, `rating`) from a CSV file using `pandas`.
+* **Interactive CLI Menu:** Prompts the user to choose from 9 different library reports with input validation.
 * **Overall Library Stats:** Calculates the total number of games, total money spent, and total hours played across the entire library.
 * **Backlog Analysis:** Filters games with `0` hours played to list unplayed titles, count them, and calculate the total money sitting unplayed.
-* **Played Games Filtering:** Separates played games (`hours_played > 0`) into a clean DataFrame copy to prepare for value-per-hour analysis.
+* **Dataset Preview:** Displays the first 5 rows of the dataset for quick inspection.
+* **Value-Per-Hour Rankings:** Filters played games (`hours_played > 0`), calculates `cost_per_hour`, and ranks the top 3 best-value and worst-value titles.
 
 ## Project Structure
 
 ```text
 game-library-analyzer/
-├── analyzer.py        # Main Python script for analyzing the game library
-├── games.csv          # Sample dataset of games, prices, hours played, and ratings
-├── requirements.txt   # Python dependencies
-└── README.md          # Project documentation
+├── analyzer.py          # Main Python script with interactive menu
+├── games.csv            # Sample dataset of games, prices, hours played, and ratings
+├── pandas_cheatsheet.md # Personal quick-reference notes for pandas
+├── requirements.txt     # Python dependencies
+└── README.md            # Project documentation
 ```
 
 ## Getting Started
 
 ### 1. Clone the repository
+
 ```bash
 git clone https://github.com/Tony-TTTTTT/game-library-analyzer.git
 cd game-library-analyzer
 ```
 
 ### 2. Install dependencies
+
 Make sure you have Python installed, then install `pandas`:
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 3. Run the analyzer
+
 ```bash
 python analyzer.py
 ```
 
-## Example Output
+## Example Usage
 
 ```text
-=== Total number of games ===
-10
-=== Total money spent across all games ===
-$274.91
-=== Total hours played across all games ===
-506
-=== list of unplayed game titles ===
-4    Transport Fever 2
-6        Hollow Knight
+Choose what you want to get a report
+ 1. Total number of games
+ 2. Total money spent across all games
+ 3. Total hours played across all games
+ 4. List of unplayed game titles
+ 5. Games are unplayed
+ 6. Total money sitting unplayed
+ 7. First 5 rows of the table
+ 8. Top 3 best-value games
+ 9. Top 3 worst-value games
+ Input: 8
+
+=== Top 3 best-value games ===
+2    Stardew Valley
+7          Factorio
+1    Euro Truck Simulator 2
 Name: title, dtype: object
-=== games are unplayed ===
-2
-=== Total money sitting unplayed ===
-$54.98
-=== Test ===
-8
 ```
 
-## Future Improvements
-
-* Calculate cost-per-hour (`price / hours_played`) for played games to find the top 3 best-value and worst-value titles.
-* Group statistics by `genre` to compare total games, total hours played, and average ratings, and export the summary to `genre_summary.csv`.
